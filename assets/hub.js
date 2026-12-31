@@ -101,6 +101,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const stageDesc = document.getElementById('scrubStageDesc');
   const stageLink = document.getElementById('scrubStageLink');
   const stageTrack = document.getElementById('scrubSticky');
+  const bgVideo = document.getElementById('bgVideo');
+
+  let videoDuration = 0;
+  let targetVideoTime = 0;
+  let currentVideoTime = 0;
+  let videoRafId = null;
+
+  if (bgVideo) {
+    bgVideo.pause();
+    const initVideoDuration = () => {
+      if (Number.isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+        videoDuration = bgVideo.duration;
+      }
+    };
+    bgVideo.addEventListener('loadedmetadata', initVideoDuration);
+    bgVideo.addEventListener('durationchange', initVideoDuration);
+    initVideoDuration();
+  }
+
+  function tickVideoScrub() {
+    if (!bgVideo || reduceMotion || !videoDuration) {
+      videoRafId = null;
+      return;
+    }
+    const diff = targetVideoTime - currentVideoTime;
+    if (Math.abs(diff) > 0.008) {
+      currentVideoTime += diff * 0.22;
+      if (!bgVideo.seeking && bgVideo.readyState >= 2) {
+        bgVideo.currentTime = Math.min(Math.max(0, currentVideoTime), Math.max(0, videoDuration - 0.04));
+      }
+      videoRafId = window.requestAnimationFrame(tickVideoScrub);
+    } else {
+      currentVideoTime = targetVideoTime;
+      if (!bgVideo.seeking && bgVideo.readyState >= 2) {
+        bgVideo.currentTime = Math.min(Math.max(0, currentVideoTime), Math.max(0, videoDuration - 0.04));
+      }
+      videoRafId = null;
+    }
+  }
 
   let activeChapterIdx = -1;
 
@@ -136,6 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const pageProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
     document.documentElement.style.setProperty('--page-scroll', pageProgress.toFixed(4));
+
+    if (bgVideo && !reduceMotion && videoDuration > 0) {
+      targetVideoTime = pageProgress * Math.max(0.1, videoDuration - 0.05);
+      if (!videoRafId) {
+        videoRafId = window.requestAnimationFrame(tickVideoScrub);
+      }
+    }
 
     if (!reduceMotion) {
       const vh = window.innerHeight || 800;
