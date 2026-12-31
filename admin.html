@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Team &amp; Partners | iBOY Technologies</title>
+  <link rel="icon" href="images/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/hub.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">iB</span>
+        <span class="brand-text">iBOY <span>Technologies</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#hub">Flagship Hub</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="team.html">Team &amp; Partners</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="team.html" class="btn btn-sm btn-ghost">View Public Page</a>
+      </div>
+
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Admin Account</div>
+          <h1 class="section-title">Manage Team &amp; Partners</h1>
+          <p class="section-sub">
+            Sign in with your GitHub Admin Token to add or remove team members and partners directly on <strong>iboytechnologies.me</strong>.
+          </p>
+        </div>
+
+        <!-- Sign-In Panel -->
+        <div id="adminLoginPanel" style="max-width: 520px;">
+          <form class="contact-form" id="adminLoginForm">
+            <div class="field">
+              <label for="ghTokenInput">GitHub Personal Access Token</label>
+              <input type="password" id="ghTokenInput" placeholder="github_pat_... or ghp_..." required autocomplete="off" />
+              <small style="display:block;margin-top:6px;color:var(--text-muted);font-size:0.8rem;">
+                Requires write access (<code>Contents: Read and write</code>) to <code>iboy-technologies/iboy-technologies.github.io</code>. Stored only in your browser.
+              </small>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-muted);cursor:pointer;">
+              <input type="checkbox" id="rememberToken" />
+              Remember on this device
+            </label>
+            <button type="submit" class="btn btn-primary">Sign In as Admin →</button>
+            <div class="form-status" id="loginStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboardPanel" style="display: none;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;padding:16px 20px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border-strong);">
+            <div>
+              <span class="badge badge-care" id="adminUserBadge">Signed in</span>
+              <span id="adminGlobalStatus" style="margin-left:12px;font-size:0.9rem;"></span>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <a href="team.html" class="btn btn-sm btn-ghost">View Team &amp; Partners</a>
+              <button type="button" id="adminLogoutBtn" class="btn btn-sm btn-ghost">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="flagship-grid">
+            <!-- Team Management -->
+            <div class="contact-form">
+              <h2 style="font-size:1.3rem;">Team Members (<span id="teamCount">0</span>)</h2>
+              <form id="addTeamForm" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="memberName">Full Name</label>
+                    <input type="text" id="memberName" placeholder="e.g. Daniel Boyi" required />
+                  </div>
+                  <div class="field">
+                    <label for="memberRole">Role / Title</label>
+                    <input type="text" id="memberRole" placeholder="e.g. Lead Software Engineer" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="memberBio">Bio / Focus</label>
+                  <textarea id="memberBio" placeholder="Short bio or responsibilities..." style="min-height:80px;"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="memberPhotoUrl">Photo URL (optional)</label>
+                    <input type="text" id="memberPhotoUrl" placeholder="images/team1.jpg or https://..." />
+                  </div>
+                  <div class="field">
+                    <label for="memberPhotoFile">Or Upload Photo</label>
+                    <input type="file" id="memberPhotoFile" accept="image/*" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">+ Add Team Member</button>
+              </form>
+
+              <div id="adminTeamList" class="hub-mini-list" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- Partner Management -->
+            <div class="contact-form">
+              <h2 style="font-size:1.3rem;">Partners &amp; Supporters (<span id="partnerCount">0</span>)</h2>
+              <form id="addPartnerForm" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="partnerName">Partner Name</label>
+                    <input type="text" id="partnerName" placeholder="e.g. Kampala General Hospital" required />
+                  </div>
+                  <div class="field">
+                    <label for="partnerCategory">Category</label>
+                    <select id="partnerCategory" style="width:100%;padding:11px 14px;border-radius:10px;background:rgba(6,9,19,0.75);border:1px solid var(--border-strong);color:var(--text);font-family:inherit;font-size:0.94rem;">
+                      <option value="tech">Technology Partner</option>
+                      <option value="ngo">NGO &amp; Humanitarian</option>
+                      <option value="ministry">Ministry / Government</option>
+                      <option value="supporter">Sponsor &amp; Supporter</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="partnerDesc">Description</label>
+                  <textarea id="partnerDesc" placeholder="How this partner collaborates with iBOY Technologies..." style="min-height:80px;" required></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="partnerUrl">Website URL (optional)</label>
+                    <input type="url" id="partnerUrl" placeholder="https://..." />
+                  </div>
+                  <div class="field">
+                    <label for="partnerLogoUrl">Logo URL (optional)</label>
+                    <input type="text" id="partnerLogoUrl" placeholder="https://..." />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="partnerLogoFile">Or Upload Logo</label>
+                  <input type="file" id="partnerLogoFile" accept="image/*" />
+                </div>
+                <button type="submit" class="btn btn-care">+ Add Partner</button>
+              </form>
+
+              <div id="adminPartnerList" class="hub-mini-list" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© 2026 iBOY Technologies. All rights reserved.</span>
+        <span>Entebbe, Uganda • <a href="mailto:boyidanug@gmail.com">boyidanug@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/hub.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
