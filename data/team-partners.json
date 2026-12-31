@@ -1,0 +1,58 @@
+{
+  "team": [
+    {
+      "id": "team-1",
+      "name": "Software & AI Engineering",
+      "role": "Full-Stack Web, Mobile & Adaptive AI",
+      "bio": "Building scalable web platforms, Progressive Web Apps, and intelligent systems powering iBOY Care and Life-Saver.",
+      "photoUrl": "images/team1.jpg"
+    },
+    {
+      "id": "team-2",
+      "name": "Electronics & Robotics",
+      "role": "PCB Design, Medical & Industrial Robotics",
+      "bio": "Designing 1–5 layer printed circuit boards, embedded controllers, and wireless power solutions.",
+      "photoUrl": "images/team2.png"
+    },
+    {
+      "id": "team-3",
+      "name": "Architecture & 3D Design",
+      "role": "3D Renderings, Elevations & Site Plans",
+      "bio": "Delivering realistic architectural visualizations, permit-ready drawings, and project supervision.",
+      "photoUrl": "images/team3.jpg"
+    },
+    {
+      "id": "team-4",
+      "name": "Community & Relief Operations",
+      "role": "Outreach, Hospital & Aid Coordination",
+      "bio": "Coordinating field relief across Uganda for iBOY Care and hospital partnerships for Life-Saver.",
+      "photoUrl": "images/team4.jpg"
+    }
+  ],
+  "partners": [
+    {
+      "id": "partner-iboy-care",
+      "name": "iBOY Care",
+      "category": "ngo",
+      "description": "Uganda-based child support, hunger relief, and disability aid initiative delivering food packs and wheelchairs.",
+      "websiteUrl": "https://iboytechnologies.me/iBOY-Care/",
+      "logoUrl": ""
+    },
+    {
+      "id": "partner-life-saver",
+      "name": "Life-Saver Network",
+      "category": "ngo",
+      "description": "Global organ donor, patient, and verified hospital coordination network with blood-type compatibility matching.",
+      "websiteUrl": "https://iboytechnologies.me/Life-Saver/",
+      "logoUrl": ""
+    },
+    {
+      "id": "partner-iboyware",
+      "name": "iBOYware",
+      "category": "tech",
+      "description": "Software distribution and engineering utilities ecosystem supporting iBOY Technologies deployments.",
+      "websiteUrl": "https://iboyware.netlify.app",
+      "logoUrl": ""
+    }
+  ]
+}
