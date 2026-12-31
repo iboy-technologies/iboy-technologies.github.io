@@ -64,12 +64,34 @@ img {
   padding: 0 24px;
 }
 
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--page-scroll, 0));
+  background: linear-gradient(90deg, var(--accent), var(--care), var(--lifesaver));
+  will-change: transform;
+}
+
 /* Ambient Background */
 .bg-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
+  transform: translate3d(0, calc(var(--page-scroll, 0) * -40px), 0);
   background:
     radial-gradient(ellipse 70% 50% at 15% 10%, rgba(6, 182, 212, 0.12), transparent 65%),
     radial-gradient(ellipse 60% 45% at 85% 20%, rgba(59, 130, 246, 0.10), transparent 60%),
@@ -893,12 +915,169 @@ img {
   color: var(--text-muted);
 }
 
+/* Scroll-Scrubbed Sticky Showcase */
+.scrub-section {
+  padding: 76px 0;
+}
+
+.scrub-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.scrub-sticky {
+  position: sticky;
+  top: 96px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  padding: 28px;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.scrub-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.scrub-step-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.scrub-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.scrub-track-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scrub-progress, 0.25));
+  background: linear-gradient(90deg, var(--accent), var(--care), var(--lifesaver));
+  transition: transform 0.08s linear;
+}
+
+.scrub-visual-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 230px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  background: #090f1f;
+}
+
+.scrub-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1 + (var(--scrub-local, 0) * 0.08)));
+  transition: opacity 0.3s ease;
+}
+
+.scrub-stage-title {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.scrub-stage-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+}
+
+.scrub-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scrub-chapter {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  opacity: 0.55;
+  transform: translateY(10px) scale(0.99);
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.scrub-chapter.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+  box-shadow: 0 16px 40px rgba(6, 182, 212, 0.12);
+}
+
+.scrub-chapter-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.scrub-chapter h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.scrub-chapter p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Continuous viewport scrub for cards/sections */
+[data-scrub] {
+  --el-scrub: 1;
+  transform: translate3d(0, calc((1 - var(--el-scrub, 1)) * 22px), 0);
+  opacity: calc(0.45 + (var(--el-scrub, 1) * 0.55));
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .bg-glow,
+  .scrub-visual-card img,
+  [data-scrub] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero-grid,
   .flagship-grid,
-  .contact-grid {
+  .contact-grid,
+  .scrub-layout {
     grid-template-columns: 1fr;
+  }
+
+  .scrub-sticky {
+    position: static;
   }
 
   .cards-grid,
