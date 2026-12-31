@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Team — iBOY Technologies</title>
+  <title>Team &amp; Partners — iBOY Technologies</title>
   <link rel="icon" href="images/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/hub.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -25,12 +26,12 @@
         <li><a href="index.html#services">Services</a></li>
         <li><a href="index.html#about">Philosophy</a></li>
         <li><a href="index.html#skills">Arsenal</a></li>
-        <li><a href="team.html" class="active">Team</a></li>
+        <li><a href="team.html" class="active">Team &amp; Partners</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="https://iboytechnologies.me/iBOY-Care/" class="btn btn-sm btn-ghost">iBOY Care</a>
+        <a href="admin.html" class="btn btn-sm btn-ghost">Admin Manage</a>
         <a href="https://iboytechnologies.me/Life-Saver/" class="btn btn-sm btn-primary">Life-Saver</a>
       </div>
 
@@ -41,51 +42,42 @@
   <main>
     <section class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">People Behind iBOY Technologies</div>
-          <h1 class="section-title">Engineering, Design &amp; Impact Leadership</h1>
-          <p class="section-sub">
-            The multidisciplinary team building iBOY Technologies, iBOY Care, and Life-Saver from Entebbe, Uganda.
-          </p>
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;max-width:none;">
+          <div style="max-width:680px;">
+            <div class="section-kicker">People &amp; Collaborators</div>
+            <h1 class="section-title">Team &amp; Partners</h1>
+            <p class="section-sub">
+              The engineers, designers, and partner organizations powering iBOY Technologies, iBOY Care, and Life-Saver.
+            </p>
+          </div>
+          <a href="admin.html" class="btn btn-sm btn-ghost">Admin: Add / Remove</a>
         </div>
 
-        <div class="team-grid">
-          <article class="team-card">
-            <img class="team-photo" src="images/team1.jpg" alt="iBOY Technologies Leadership" />
-            <div class="team-info">
-              <h3>Software &amp; AI Engineering</h3>
-              <p>Full-stack web, mobile, and adaptive AI systems powering iBOY Care and Life-Saver.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <img class="team-photo" src="images/team2.png" alt="Electronics and Robotics" />
-            <div class="team-info">
-              <h3>Electronics &amp; Robotics</h3>
-              <p>Custom multi-layer PCB design, medical robotics, and wireless power engineering.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <img class="team-photo" src="images/team3.jpg" alt="Architecture and 3D Visualization" />
-            <div class="team-info">
-              <h3>Architecture &amp; 3D Design</h3>
-              <p>3D renderings, floor plans, elevations, and site supervision.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <img class="team-photo" src="images/team4.jpg" alt="Humanitarian and Community Operations" />
-            <div class="team-info">
-              <h3>Community &amp; Relief Operations</h3>
-              <p>Coordinating outreach, hospital partnerships, and transparent aid delivery.</p>
-            </div>
-          </article>
+        <h2 style="font-size:1.35rem;margin-bottom:18px;">Our Team</h2>
+        <div class="team-grid" id="teamGrid">
+          <div class="pillar-card"><p>Loading team members...</p></div>
         </div>
 
-        <div style="margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;">
+        <div style="margin-top:64px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px;">
+            <h2 style="font-size:1.35rem;">Partners &amp; Supporters</h2>
+            <div class="tabs" style="margin-bottom:0;" role="tablist" aria-label="Partner categories">
+              <button class="tab-btn active" data-partner-tab="all" type="button" aria-selected="true">All</button>
+              <button class="tab-btn" data-partner-tab="tech" type="button" aria-selected="false">Technology</button>
+              <button class="tab-btn" data-partner-tab="ngo" type="button" aria-selected="false">NGOs &amp; Humanitarian</button>
+              <button class="tab-btn" data-partner-tab="ministry" type="button" aria-selected="false">Ministries</button>
+              <button class="tab-btn" data-partner-tab="supporter" type="button" aria-selected="false">Supporters</button>
+            </div>
+          </div>
+
+          <div class="pillars-grid" id="partnersGrid">
+            <div class="pillar-card"><p>Loading partners...</p></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap;">
           <a href="index.html" class="btn btn-primary">← Back to Hub</a>
-          <a href="index.html#contact" class="btn btn-ghost">Contact the Team</a>
+          <a href="admin.html" class="btn btn-ghost">Admin Portal</a>
         </div>
       </div>
     </section>
@@ -101,5 +93,6 @@
   </footer>
 
   <script src="assets/hub.js"></script>
+  <script src="assets/team-partners.js"></script>
 </body>
 </html>
