@@ -14,6 +14,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5520788108565807" crossorigin="anonymous"></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- Header -->
@@ -29,7 +30,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#about">Philosophy</a></li>
         <li><a href="#skills">Arsenal</a></li>
-        <li><a href="team.html">Team</a></li>
+        <li><a href="team.html">Team &amp; Partners</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -143,7 +144,7 @@
 
         <div class="flagship-grid">
           <!-- iBOY Care -->
-          <article class="flagship-card care-card">
+          <article class="flagship-card care-card" data-scrub>
             <div class="flagship-top">
               <span class="badge badge-care">Humanitarian &amp; Relief • Uganda</span>
               <span class="badge badge-tech">React • Supabase • PWA</span>
@@ -165,7 +166,7 @@
           </article>
 
           <!-- Life-Saver -->
-          <article class="flagship-card lifesaver-card">
+          <article class="flagship-card lifesaver-card" data-scrub>
             <div class="flagship-top">
               <span class="badge badge-lifesaver">Healthcare Network • Global</span>
               <span class="badge badge-tech">React • Supabase • PWA</span>
@@ -188,7 +189,7 @@
         </div>
 
         <!-- Ecosystem strip -->
-        <div class="ecosystem-grid">
+        <div class="ecosystem-grid" data-scrub>
           <a href="https://iboytechnologies.me/iBOY-TECH/" class="eco-card">
             <h4>iBOY-TECH <span>→</span></h4>
             <p>Engineering hub spanning software systems, electronics, and mechanical design.</p>
@@ -201,6 +202,93 @@
             <h4>iBOYware <span>↗</span></h4>
             <p>Dedicated software distributions, utilities, and custom digital products.</p>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Scrubbed Ecosystem Journey -->
+    <section class="scrub-section" id="journey">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Interactive Walkthrough</div>
+          <h2 class="section-title">Scroll Through the iBOY Ecosystem</h2>
+          <p class="section-sub">
+            Scroll smoothly to scrub through how our software company powers humanitarian relief, healthcare coordination, and hardware engineering.
+          </p>
+        </div>
+
+        <div class="scrub-layout">
+          <aside class="scrub-sticky" id="scrubSticky">
+            <div class="scrub-stage-top">
+              <span class="scrub-step-pill" id="scrubStepPill">Chapter 01</span>
+              <span class="badge badge-tech" id="scrubBadge">Software &amp; AI</span>
+            </div>
+            <div class="scrub-track" aria-hidden="true">
+              <div class="scrub-track-fill"></div>
+            </div>
+            <div class="scrub-visual-card">
+              <img id="scrubStageImg" src="images/soft1.jpg" alt="iBOY Technologies Software & AI" />
+            </div>
+            <h3 class="scrub-stage-title" id="scrubStageTitle">iBOY Technologies Core</h3>
+            <p class="scrub-stage-desc" id="scrubStageDesc">
+              Custom full-stack web apps, mobile platforms, and adaptive AI built in Entebbe with free operational training for every client.
+            </p>
+            <a id="scrubStageLink" href="#services" class="btn btn-sm btn-primary">Explore Services →</a>
+          </aside>
+
+          <div class="scrub-chapters">
+            <article class="scrub-chapter is-active"
+              data-step="Chapter 01"
+              data-badge="Software &amp; AI"
+              data-title="iBOY Technologies Core"
+              data-desc="Custom full-stack web apps, mobile platforms, and adaptive AI built in Entebbe with free operational training for every client."
+              data-img="images/soft1.jpg"
+              data-href="#services"
+              data-cta="Explore Services →">
+              <div class="scrub-chapter-num">01 • Software Company</div>
+              <h3>Custom Software, Web &amp; AI Systems</h3>
+              <p>From business portals and e-commerce to Anna AI and iBOYware, we engineer reliable software backed by 24/7 maintenance and hands-on team training.</p>
+            </article>
+
+            <article class="scrub-chapter"
+              data-step="Chapter 02"
+              data-badge="Humanitarian • Uganda"
+              data-title="iBOY Care Relief Network"
+              data-desc="Delivering food packs to Karamoja, school kits for vulnerable children, and custom-fitted wheelchairs for persons with disabilities."
+              data-img="images/soft5.png"
+              data-href="https://iboytechnologies.me/iBOY-Care/"
+              data-cta="Launch iBOY Care →">
+              <div class="scrub-chapter-num">02 • iBOY Care</div>
+              <h3>Child Support, Hunger Relief &amp; Disability Aid</h3>
+              <p>Powered by an interactive Uganda district relief map, transparent PayPal receipts, field contractor verification, and real-time impact stories.</p>
+            </article>
+
+            <article class="scrub-chapter"
+              data-step="Chapter 03"
+              data-badge="Healthcare • Global"
+              data-title="Life-Saver Organ &amp; Hospital Hub"
+              data-desc="Connecting organ donors, patients, and verified hospitals worldwide with blood-type compatibility matching and case facilitation."
+              data-img="images/soft2.png"
+              data-href="https://iboytechnologies.me/Life-Saver/"
+              data-cta="Launch Life-Saver →">
+              <div class="scrub-chapter-num">03 • Life-Saver</div>
+              <h3>Organ Donor &amp; Verified Hospital Network</h3>
+              <p>A mobile-first PWA with role-based portals for donors, patients, hospitals, and admins — turning urgent medical coordination into fast, secure action.</p>
+            </article>
+
+            <article class="scrub-chapter"
+              data-step="Chapter 04"
+              data-badge="Hardware &amp; Architecture"
+              data-title="Robotics, PCBs &amp; 3D Architecture"
+              data-desc="Custom 1–5 layer printed circuit boards, medical &amp; industrial robotics, wireless power, and realistic 3D architectural visualizations."
+              data-img="images/arch2.jpg"
+              data-href="#services"
+              data-cta="View Hardware &amp; Arch →">
+              <div class="scrub-chapter-num">04 • Hardware &amp; Design</div>
+              <h3>Electronics, Robotics &amp; Architectural Sets</h3>
+              <p>Bridging digital and physical engineering with Altium/EasyEDA PCB layouts, Electro Clinic diagnostics, and permit-ready architectural drawings.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -322,7 +410,7 @@
           </p>
         </div>
 
-        <div class="pillars-grid">
+        <div class="pillars-grid" data-scrub>
           <div class="pillar-card">
             <div class="pillar-icon">💎</div>
             <h3>Innovation</h3>
@@ -487,7 +575,8 @@
           <h4>Company</h4>
           <ul>
             <li><a href="#about">Philosophy</a></li>
-            <li><a href="team.html">Our Team</a></li>
+            <li><a href="team.html">Team &amp; Partners</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
             <li><a href="#skills">Technical Arsenal</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
